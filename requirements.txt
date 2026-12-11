@@ -1,37 +1,46 @@
-# Core dependencies
+# SocialAI — runtime dependencies
+#
+# Installed by `pip install -e .` and `pip install -r requirements.txt`.
+# Test/lint tooling lives in requirements-dev.txt.
+#
+# Optional GPU/local-model support is an extra, not a hard requirement:
+#     pip install -e ".[local]"      # transformers + torch
+#     pip install -e ".[openai]"     # openai only
+#     pip install -e ".[anthropic]"  # anthropic only
+# All three AI SDKs are optional at runtime: socialai/ai.py imports them inside
+# try/except ImportError and degrades to a no-op provider.
+
+# CLI framework + terminal output
 click>=8.1.0
+typer>=0.27.2
 rich>=15.0.0
+colorama>=0.4.6
+
+# Configuration + data models
 pydantic>=2.13.5
 pyyaml>=6.0
+
+# HTTP / async
 requests>=2.34.2
 aiohttp>=3.14.1
-sqlalchemy>=2.0.0
-python-dotenv>=1.2.3
-
-# AI/ML dependencies
-openai>=1.0.0
-anthropic>=0.7.0
-transformers>=4.30.0
-torch>=2.14.0
-
-# Social media APIs
-tweepy>=4.17.0
-praw>=7.7.0
 httpx>=0.28.1
 
+# Storage (SQLite via the stdlib; SQLAlchemy for optional ORM usage)
+sqlalchemy>=2.0.0
+
+# Environment file loading
+python-dotenv>=1.2.3
+
+# AI providers (optional at runtime, imported defensively)
+openai>=1.0.0
+anthropic>=0.7.0
+
+# Social platform SDKs
+tweepy>=4.17.0
+praw>=7.7.0
+
 # Utilities
-typer>=0.27.2
-colorama>=0.4.6
 cachetools>=7.1.4
 beautifulsoup4>=4.12.0
 markdown>=3.10.3
 emoji>=2.15.0
-
-# Development dependencies
-pytest>=7.0.0
-pytest-asyncio>=0.21.0
-pytest-cov>=4.0.0
-black>=26.5.1
-flake8>=6.0.0
-mypy>=2.1.0
-pre-commit>=4.6.2
