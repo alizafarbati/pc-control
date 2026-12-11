@@ -32,7 +32,7 @@ sqlalchemy>=2.0.0
 python-dotenv>=1.2.3
 
 # AI providers (optional at runtime, imported defensively)
-openai>=1.0.0
+openai>=3.66.0
 anthropic>=2.18.0
 
 # Social platform SDKs
