@@ -37,7 +37,7 @@ anthropic>=2.18.0
 
 # Social platform SDKs
 tweepy>=4.17.0
-praw>=7.7.0
+praw>=8.0.3
 
 # Utilities
 cachetools>=7.1.4
