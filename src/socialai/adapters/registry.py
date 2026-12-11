@@ -6,6 +6,7 @@ Manages registration and retrieval of platform adapters.
 
 from typing import Dict, List, Optional, Type
 from urllib.parse import urlparse
+import importlib
 
 from socialai.config import Config
 from socialai.adapters.base import BaseAdapter
@@ -28,12 +29,20 @@ class AdapterRegistry:
         self._register_builtin_adapters()
     
     def _register_builtin_adapters(self) -> None:
-        """Register all built-in adapters."""
-        from socialai.adapters.twitter import TwitterAdapter
-        from socialai.adapters.reddit import RedditAdapter
-        from socialai.adapters.linkedin import LinkedInAdapter
-        from socialai.adapters.hackernews import HackerNewsAdapter
-        
+        """Register all built-in adapters.
+
+        All four adapters are defined in ``socialai.adapters.twitter``; the
+        per-platform modules (``adapters.reddit``, ``adapters.linkedin``,
+        ``adapters.hackernews``) referenced previously do not exist, which made
+        every command that built a registry fail with ModuleNotFoundError.
+        """
+        from socialai.adapters.twitter import (
+            TwitterAdapter,
+            RedditAdapter,
+            LinkedInAdapter,
+            HackerNewsAdapter,
+        )
+
         self.register('twitter', TwitterAdapter)
         self.register('reddit', RedditAdapter)
         self.register('linkedin', LinkedInAdapter)

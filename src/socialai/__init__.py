@@ -11,7 +11,16 @@ __license__ = "MIT"
 
 from socialai.config import Config
 from socialai.ai import AIService
-from socialai.cli import cli
+
+
+def __getattr__(name):
+    """Resolve ``cli`` lazily so importing the package does not import the
+    entry-point module (which would otherwise warn under ``python -m``)."""
+    if name == "cli":
+        from socialai.main import cli
+
+        return cli
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 __all__ = [
     "__version__",

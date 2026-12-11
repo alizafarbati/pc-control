@@ -48,8 +48,12 @@ class TestFormatters:
         )
         
         formatted = format_post(post, minimal=True)
-        assert "test_user" in formatted
-        assert "twitter" in formatted.lower()
+        # Minimal (focus) mode deliberately renders content only: the author,
+        # platform and engagement header block is gated behind `not minimal`
+        # in both the plain-text and Rich formatters.
+        assert "Test content for formatting" in formatted
+        assert "Author:" not in formatted
+        assert "By:" not in formatted
     
     def test_wrap_text(self):
         from socialai.utils.formatters import _wrap_text
@@ -153,10 +157,20 @@ class TestEngagementScore:
         
         config = Config.load()
         
-        # Create a mock adapter to test scoring
+        # Create a mock adapter to test scoring. BaseAdapter is an ABC, so the
+        # abstract coroutines must be stubbed before it can be instantiated.
         class MockAdapter(BaseAdapter):
             def __init__(self, cfg):
                 super().__init__(cfg)
+
+            async def fetch_feed(self, limit: int = 20, **kwargs):
+                return []
+
+            async def get_post(self, post_id: str):
+                return None
+
+            async def search(self, query: str, limit: int = 10, **kwargs):
+                return []
         
         adapter = MockAdapter(config)
         
