@@ -1,0 +1,18 @@
+# SocialAI — development and test dependencies
+#
+#     pip install -r requirements-dev.txt
+#
+# Runtime dependencies are pulled in via -r below.
+
+-r requirements.txt
+
+# Test runner
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.0.0
+
+# Lint / format / type-check
+black>=26.5.1
+flake8>=6.0.0
+mypy>=2.1.0
+pre-commit>=4.6.2
