@@ -17,7 +17,7 @@ rich>=15.0.0
 colorama>=0.4.6
 
 # Configuration + data models
-pydantic>=2.13.5
+pydantic>=2.14.4
 pyyaml>=6.0
 
 # HTTP / async
