@@ -18,7 +18,7 @@ colorama>=0.4.6
 
 # Configuration + data models
 pydantic>=2.13.5
-pyyaml>=6.0
+pyyaml>=6.0.4
 
 # HTTP / async
 requests>=2.34.2
